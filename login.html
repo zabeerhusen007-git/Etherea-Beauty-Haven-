@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — Etherea Beauty Haven</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23181917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23fbfaf7'%3Ee%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>try{if(localStorage.getItem('etherea_theme')==='dark')document.documentElement.classList.add('is-dark-mode');}catch(e){}</script>
+    <link rel="stylesheet" href="css/etherea.css">
+</head>
+<body class="auth-body">
+
+    <main class="auth-split">
+        <aside class="auth-visual">
+            <img src="images/gallery-3.jpg" alt="Etherea Beauty Haven studio mirror portrait">
+            <div class="auth-visual-caption">
+                <p>Unhurried skin, hair &amp; body care on Park Street.</p>
+            </div>
+        </aside>
+
+        <section class="auth-panel">
+            <div class="auth-top-bar">
+                <a href="index.html" class="brand-mark">Etherea<span>.</span></a>
+                <a href="index.html" class="eyebrow">Back to Studio</a>
+            </div>
+
+            <div class="auth-form-wrap">
+                <p class="eyebrow" style="margin-bottom: 10px;">Member Access</p>
+                <h1>Sign in</h1>
+                <p class="auth-subtitle">View upcoming appointments, skin notes, and calendar invites.</p>
+
+                <div id="login-banner" class="form-banner form-banner--error" role="alert"></div>
+
+                <form id="login-form" novalidate>
+                    <div class="field-group">
+                        <label class="field-label" for="login-email">Email</label>
+                        <input id="login-email" type="email" class="field-input" autocomplete="email" placeholder="you@example.com" required>
+                        <div id="login-email-err" class="field-error"></div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="login-password">Password</label>
+                        <div class="field-input-wrap">
+                            <input id="login-password" type="password" class="field-input" autocomplete="current-password" placeholder="••••••••" required>
+                            <button type="button" class="field-toggle-pw" data-toggle-pw="login-password">Show</button>
+                        </div>
+                        <div id="login-pw-err" class="field-error"></div>
+                    </div>
+
+                    <button type="submit" class="pill-btn pill-btn--solid" style="width: 100%; margin-top: 8px;">
+                        <span>Continue</span>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    New to Etherea? <a href="register.html">Create an account</a> · <a href="admin.html">Studio Console</a>
+                </p>
+            </div>
+
+            <p class="eyebrow">123 Elegance Street · Kolkata</p>
+        </section>
+    </main>
+
+    <script src="js/etherea-auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.EthereaAuth && window.EthereaAuth.getSession()) {
+                window.location.href = result.user && result.user.role === 'admin' ? 'admin.html' : 'account.html';
+                return;
+            }
+
+            document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const input = document.getElementById(btn.getAttribute('data-toggle-pw'));
+                    if (!input) return;
+                    const showing = input.type === 'text';
+                    input.type = showing ? 'password' : 'text';
+                    btn.textContent = showing ? 'Show' : 'Hide';
+                });
+            });
+
+            const form = document.getElementById('login-form');
+            const emailInput = document.getElementById('login-email');
+            const pwInput = document.getElementById('login-password');
+            const emailErr = document.getElementById('login-email-err');
+            const pwErr = document.getElementById('login-pw-err');
+            const banner = document.getElementById('login-banner');
+
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                emailErr.textContent = '';
+                pwErr.textContent = '';
+                banner.classList.remove('is-visible');
+                emailInput.classList.remove('has-error');
+                pwInput.classList.remove('has-error');
+
+                const email = emailInput.value.trim();
+                const password = pwInput.value;
+                let valid = true;
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    emailErr.textContent = 'Enter a valid email address.';
+                    emailInput.classList.add('has-error');
+                    valid = false;
+                }
+                if (!password) {
+                    pwErr.textContent = 'Enter your password.';
+                    pwInput.classList.add('has-error');
+                    valid = false;
+                }
+                if (!valid) return;
+
+                const result = await window.EthereaAuth.loginUser({ email, password });
+                if (!result.ok) {
+                    banner.textContent = result.error;
+                    banner.classList.add('is-visible');
+                    return;
+                }
+
+                window.location.href = result.user && result.user.role === 'admin' ? 'admin.html' : 'account.html';
+            });
+        });
+    </script>
+    <script src="js/etherea-cord.js"></script>
+</body>
+</html>

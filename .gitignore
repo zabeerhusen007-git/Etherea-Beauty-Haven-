@@ -1,0 +1,19 @@
+# Dependencies & runtime state
+node_modules/
+data/
+.env
+.env.*
+*.log
+*.docx
+.DS_Store
+Thumbs.db
+
+# Unrelated scratch / coursework files in workspace root
+CONTROL STATEMENTS/
+cosmetics_stationery_store/
+FS.html
+index.php
+progra4\[1\].html
+style.css
+web.html
+cont.html

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Account — Etherea Beauty Haven</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23181917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23fbfaf7'%3Ee%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>try{if(localStorage.getItem('etherea_theme')==='dark')document.documentElement.classList.add('is-dark-mode');}catch(e){}</script>
+    <link rel="stylesheet" href="css/etherea.css">
+</head>
+<body>
+
+    <header class="site-header header--light">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-mark">Etherea<span>.</span></a>
+            <nav class="header-nav" aria-label="Account Navigation">
+                <a href="index.html#services">Services</a>
+                <a href="index.html#featured-showcase">Lookbook</a>
+                <a href="trail.html">Photo Trail</a>
+                <a href="index.html#faq">FAQ</a>
+                <a id="nav-admin-link" href="admin.html" style="display:none;">Studio Console</a>
+            </nav>
+            <div class="header-actions">
+                <button id="signout-btn" type="button" class="header-link-account">Sign Out</button>
+                <a href="index.html#services" class="header-book-btn">Book Visit</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="account-main">
+        <div class="container">
+            <div class="account-header">
+                <div>
+                    <p class="eyebrow" style="margin-bottom: 8px;">Member Sanctuary</p>
+                    <h1>Welcome back, <span id="acc-first-name" class="editorial-italic">Guest</span></h1>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="index.html#services" class="pill-btn pill-btn--solid">Reserve New Ritual</a>
+                    <button id="signout-mobile-btn" type="button" class="pill-btn pill-btn--outline">Sign Out</button>
+                </div>
+            </div>
+
+            <div class="account-grid">
+                <div style="display:grid; gap:28px;">
+                    <section class="account-card" aria-labelledby="bookings-heading">
+                        <h2 id="bookings-heading">Your Appointments</h2>
+                        <div id="bookings-list"></div>
+                    </section>
+
+                    <section class="account-card" aria-labelledby="orders-heading">
+                        <h2 id="orders-heading">Apothecary Orders</h2>
+                        <div id="orders-list"></div>
+                    </section>
+
+                    <section class="account-card" aria-labelledby="passes-heading">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                            <h2 id="passes-heading" style="margin-bottom:0;">Suite Passes &amp; Gift Cards</h2>
+                            <div style="display:flex; gap:8px;">
+                                <button type="button" class="pill-btn pill-btn--outline" style="padding:7px 14px; font-size:0.76rem;" data-issue-pass="suite-pass">+ 3-Visit Pass</button>
+                                <button type="button" class="pill-btn pill-btn--outline" style="padding:7px 14px; font-size:0.76rem;" data-issue-pass="gift-card">+ ₹3,000 Gift</button>
+                            </div>
+                        </div>
+                        <div id="passes-list"></div>
+                    </section>
+                </div>
+
+                <div style="display:grid; gap:28px;">
+                    <aside class="account-card" aria-labelledby="diag-heading">
+                        <h2 id="diag-heading">Skin &amp; Climate Prescription</h2>
+                        <div id="diag-summary-box" style="font-size:0.88rem; color:var(--ink-soft); line-height:1.6;"></div>
+                        <a href="index.html#philosophy" class="pill-btn pill-btn--outline" style="width:100%; margin-top:16px;">Open Studio Diagnostic</a>
+                    </aside>
+
+                    <aside class="account-card" aria-labelledby="profile-heading">
+                        <h2 id="profile-heading">Preferences &amp; Details</h2>
+                        <div id="profile-saved" class="form-banner form-banner--success">Profile updated.</div>
+                        <form id="profile-form">
+                            <div class="field-group">
+                                <label class="field-label" for="prof-name">Full Name</label>
+                                <input id="prof-name" type="text" class="field-input" required>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="prof-email">Email</label>
+                                <input id="prof-email" type="email" class="field-input" disabled style="opacity: 0.7;">
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="prof-phone">Phone</label>
+                                <input id="prof-phone" type="tel" class="field-input">
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="prof-focus">Ritual Focus</label>
+                                <select id="prof-focus" class="field-input">
+                                    <option value="Hydration & Glow">Hydration &amp; Glow</option>
+                                    <option value="Barrier Calm & Sensitive Care">Barrier Calm &amp; Sensitive Care</option>
+                                    <option value="Deep Relaxation & Aromatherapy">Deep Relaxation &amp; Aromatherapy</option>
+                                    <option value="Hair & Scalp Wellness">Hair &amp; Scalp Wellness</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="pill-btn pill-btn--outline" style="width: 100%;">Save Preferences</button>
+                        </form>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Reschedule Modal -->
+    <div id="reschedule-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Reschedule Appointment">
+        <div class="modal-sheet">
+            <button id="rs-close" class="modal-close" type="button" aria-label="Close reschedule dialog">&times;</button>
+            <p class="eyebrow" style="margin-bottom:6px;">Reschedule Visit</p>
+            <h2 id="rs-title" style="font-size:1.5rem; font-weight:600; margin-bottom:18px;">Choose New Date &amp; Time</h2>
+            <div id="rs-error" class="form-banner form-banner--error"></div>
+            <form id="rs-form">
+                <div class="field-row">
+                    <div class="field-group">
+                        <label class="field-label" for="rs-date">New Date</label>
+                        <input id="rs-date" type="date" class="field-input" required>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="rs-specialist">Specialist</label>
+                        <select id="rs-specialist" class="field-input">
+                            <option value="Ananya Sen (Lead Aesthetician)">Ananya Sen (Lead Aesthetician)</option>
+                            <option value="Meera Kapoor (Holistic Therapist)">Meera Kapoor (Holistic Therapist)</option>
+                            <option value="Rhea Bose (Creative Stylist)">Rhea Bose (Creative Stylist)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <span class="field-label">Open Slots</span>
+                    <div id="rs-slots" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+                </div>
+                <button type="submit" class="pill-btn pill-btn--solid" style="width:100%;">Confirm Reschedule</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/etherea-auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const auth = window.EthereaAuth;
+            let session = auth.getSession();
+            if (!session) {
+                window.location.href = 'login.html';
+                return;
+            }
+            session = (await auth.refreshProfile()) || session;
+
+            if (session.role === 'admin') {
+                const adminNav = document.getElementById('nav-admin-link');
+                if (adminNav) adminNav.style.display = 'inline-block';
+            }
+
+            const firstNameEl = document.getElementById('acc-first-name');
+            const nameInput = document.getElementById('prof-name');
+            const emailInput = document.getElementById('prof-email');
+            const phoneInput = document.getElementById('prof-phone');
+            const focusInput = document.getElementById('prof-focus');
+            const bookingsList = document.getElementById('bookings-list');
+            const ordersList = document.getElementById('orders-list');
+            const passesList = document.getElementById('passes-list');
+            const diagBox = document.getElementById('diag-summary-box');
+            const savedBanner = document.getElementById('profile-saved');
+
+            function populateProfile(user) {
+                firstNameEl.textContent = (user.name || 'Guest').split(' ')[0];
+                nameInput.value = user.name || '';
+                emailInput.value = user.email || '';
+                phoneInput.value = user.phone || '';
+                focusInput.value = user.skinPreference || 'Hydration & Glow';
+
+                if (user.ritualNotes && user.ritualNotes.summary) {
+                    diagBox.innerHTML = `
+                        <strong style="color:var(--ink); display:block; margin-bottom:4px;">${user.ritualNotes.summary}</strong>
+                        <p style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:10px;">${user.ritualNotes.climateNote || ''}</p>
+                        <p><strong>AM:</strong> ${user.ritualNotes.amStep}</p>
+                        <p style="margin-top:6px;"><strong>PM:</strong> ${user.ritualNotes.pmStep}</p>
+                    `;
+                } else {
+                    diagBox.textContent = 'No diagnostic saved yet. Run the 3-step Climate & Skin Diagnostic on the home page to receive your personalized AM/PM prescription.';
+                }
+            }
+
+            // Reschedule modal state
+            const rsModal = document.getElementById('reschedule-modal');
+            const rsDate = document.getElementById('rs-date');
+            const rsSpec = document.getElementById('rs-specialist');
+            const rsSlots = document.getElementById('rs-slots');
+            const rsErr = document.getElementById('rs-error');
+            const TIME_SLOTS = ['10:30 AM', '12:00 PM', '02:00 PM', '03:30 PM', '05:00 PM', '06:00 PM'];
+            let rsBookingId = null;
+            let rsSelectedTime = '12:00 PM';
+
+            async function refreshRescheduleSlots() {
+                const state = await auth.checkAvailability({ date: rsDate.value, specialist: rsSpec.value });
+                const booked = state.blocked ? TIME_SLOTS : (state.bookedTimes || []);
+                if (booked.includes(rsSelectedTime)) {
+                    rsSelectedTime = TIME_SLOTS.find(t => !booked.includes(t)) || '';
+                }
+                rsSlots.innerHTML = TIME_SLOTS.map(slot => {
+                    const taken = booked.includes(slot);
+                    return `<button type="button" class="pill-btn slot-pill ${!taken && slot === rsSelectedTime ? 'pill-btn--solid' : 'pill-btn--outline'}" data-rs-slot="${slot}" ${taken ? 'disabled' : ''} style="padding:7px 12px; font-size:0.76rem;">${slot}${taken ? ' · Booked' : ''}</button>`;
+                }).join('');
+            }
+
+            rsDate.addEventListener('change', refreshRescheduleSlots);
+            rsSpec.addEventListener('change', refreshRescheduleSlots);
+            rsSlots.addEventListener('click', e => {
+                const btn = e.target.closest('[data-rs-slot]');
+                if (!btn || btn.disabled) return;
+                rsSelectedTime = btn.getAttribute('data-rs-slot');
+                rsSlots.querySelectorAll('[data-rs-slot]').forEach(el => {
+                    if (!el.disabled) el.className = el === btn ? 'pill-btn slot-pill pill-btn--solid' : 'pill-btn slot-pill pill-btn--outline';
+                });
+            });
+
+            document.getElementById('rs-close').addEventListener('click', () => rsModal.classList.remove('is-open'));
+            document.getElementById('rs-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                rsErr.classList.remove('is-visible');
+                if (!rsSelectedTime) {
+                    rsErr.textContent = 'No open slots on this date. Pick another day.';
+                    rsErr.classList.add('is-visible');
+                    return;
+                }
+                const res = await auth.rescheduleBooking(rsBookingId, {
+                    date: rsDate.value,
+                    time: rsSelectedTime,
+                    specialist: rsSpec.value
+                });
+                if (!res.ok) {
+                    rsErr.textContent = res.error;
+                    rsErr.classList.add('is-visible');
+                    return;
+                }
+                rsModal.classList.remove('is-open');
+                await renderBookings();
+            });
+
+            async function renderBookings() {
+                const items = await auth.getUserBookings(session.email);
+                if (!items.length) {
+                    bookingsList.innerHTML = `
+                        <p style="font-size: 0.92rem; color: var(--ink-soft); padding: 12px 0;">
+                            You have no scheduled appointments yet. Choose a signature ritual from the studio menu to reserve your suite.
+                        </p>
+                    `;
+                    return;
+                }
+
+                bookingsList.innerHTML = items.map(b => `
+                    <div class="booking-item">
+                        <div style="flex:1; min-width:220px;">
+                            <p class="eyebrow" style="margin-bottom: 4px;">${b.id} · ${b.status}</p>
+                            <strong style="font-size: 1rem;">${b.service}</strong>
+                            <p style="font-size: 0.84rem; color: var(--ink-soft); margin-top: 2px;">
+                                ${b.date} at ${b.time} · ${b.specialist} (${b.price})
+                            </p>
+                            ${b.aftercareNote ? `<p style="font-size:0.8rem; color:var(--sage-deep); margin-top:6px;"><strong>Studio Aftercare Note:</strong> ${b.aftercareNote}</p>` : ''}
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            ${b.status === 'Confirmed' ? `
+                                <button type="button" class="pill-btn pill-btn--outline" style="padding:7px 13px; font-size:0.76rem;" data-resched="${b.id}">Reschedule</button>
+                                <button type="button" class="pill-btn pill-btn--outline" style="padding:7px 13px; font-size:0.76rem;" data-ics="${b.id}">Calendar (.ics)</button>
+                                <button type="button" class="pill-btn pill-btn--outline" style="padding:7px 13px; font-size:0.76rem; color: var(--danger);" data-cancel="${b.id}">Cancel</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `).join('');
+
+                bookingsList.querySelectorAll('[data-ics]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = items.find(i => i.id === btn.getAttribute('data-ics'));
+                        if (target) auth.downloadCalendarInvite(target);
+                    });
+                });
+
+                bookingsList.querySelectorAll('[data-resched]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const target = items.find(i => i.id === btn.getAttribute('data-resched'));
+                        if (!target) return;
+                        rsBookingId = target.id;
+                        rsDate.min = new Date().toISOString().split('T')[0];
+                        rsDate.value = target.date;
+                        rsSpec.value = target.specialist;
+                        rsSelectedTime = target.time;
+                        rsErr.classList.remove('is-visible');
+                        await refreshRescheduleSlots();
+                        rsModal.classList.add('is-open');
+                    });
+                });
+
+                bookingsList.querySelectorAll('[data-cancel]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        await auth.cancelBooking(btn.getAttribute('data-cancel'));
+                        await renderBookings();
+                    });
+                });
+            }
+
+            async function renderOrders() {
+                const orders = await auth.getUserOrders(session.email);
+                if (!orders.length) {
+                    ordersList.innerHTML = `<p style="font-size:0.9rem; color:var(--ink-soft);">No apothecary orders yet.</p>`;
+                    return;
+                }
+                ordersList.innerHTML = orders.map(o => `
+                    <div class="booking-item">
+                        <div>
+                            <p class="eyebrow" style="margin-bottom:4px;">${o.orderRef} · ${o.status}</p>
+                            <strong>${o.items.map(i => `${i.qty}× ${i.name}`).join(', ')}</strong>
+                            <p style="font-size:0.82rem; color:var(--ink-soft); margin-top:2px;">₹${o.total.toLocaleString('en-IN')} · ${o.address}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            async function renderPasses() {
+                const passes = await auth.getUserPasses(session.email);
+                if (!passes.length) {
+                    passesList.innerHTML = `<p style="font-size:0.9rem; color:var(--ink-soft);">No active suite passes or gift cards yet.</p>`;
+                    return;
+                }
+                passesList.innerHTML = passes.map(p => `
+                    <div class="booking-item">
+                        <div>
+                            <p class="eyebrow" style="margin-bottom:4px;">${p.code}</p>
+                            <strong>${p.title}</strong>
+                            <p style="font-size:0.82rem; color:var(--ink-soft); margin-top:2px;">
+                                ${p.kind === 'suite-pass' ? `${p.creditsRemaining} of ${p.totalCredits} suite credits remaining` : `₹${p.balanceInr.toLocaleString('en-IN')} balance remaining`}
+                            </p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.querySelectorAll('[data-issue-pass]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    await auth.purchasePass({ kind: btn.getAttribute('data-issue-pass'), recipientName: session.name });
+                    await renderPasses();
+                });
+            });
+
+            populateProfile(session);
+            await Promise.all([renderBookings(), renderOrders(), renderPasses()]);
+
+            document.getElementById('profile-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                const res = await auth.updateProfile({
+                    name: nameInput.value,
+                    phone: phoneInput.value,
+                    skinPreference: focusInput.value
+                });
+                if (res.ok) {
+                    populateProfile(res.user);
+                    savedBanner.classList.add('is-visible');
+                    setTimeout(() => savedBanner.classList.remove('is-visible'), 2500);
+                }
+            });
+
+            const handleSignOut = () => {
+                auth.clearSession();
+                window.location.href = 'index.html';
+            };
+            document.getElementById('signout-btn').addEventListener('click', handleSignOut);
+            document.getElementById('signout-mobile-btn').addEventListener('click', handleSignOut);
+        });
+    </script>
+    <script src="js/etherea-cord.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Reception Console — Etherea Beauty Haven</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23181917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23fbfaf7'%3Ee%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>try{if(localStorage.getItem('etherea_theme')==='dark')document.documentElement.classList.add('is-dark-mode');}catch(e){}</script>
+    <link rel="stylesheet" href="css/etherea.css">
+</head>
+<body>
+
+    <header class="site-header header--light">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-mark">Etherea<span>.</span></a>
+            <nav class="header-nav" aria-label="Console Navigation">
+                <a href="index.html">Public Studio</a>
+                <a href="account.html">Member View</a>
+            </nav>
+            <div class="header-actions">
+                <button id="admin-signout" type="button" class="header-link-account">Sign Out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="account-main">
+        <div class="container">
+            <div class="account-header">
+                <div>
+                    <p class="eyebrow" style="margin-bottom:8px;">Park Street Reception &amp; Aestheticians</p>
+                    <h1>Studio <span class="editorial-italic">Console</span></h1>
+                </div>
+                <a href="index.html" class="pill-btn pill-btn--outline">Return to Website</a>
+            </div>
+
+            <!-- Reception Auth Gate -->
+            <div id="admin-login-gate" class="account-card" style="max-width:520px; display:none;">
+                <h2>Reception Access Required</h2>
+                <p style="font-size:0.88rem; color:var(--ink-soft); margin-bottom:18px;">
+                    Sign in with the Park Street reception account (<code>studio@ethereabeauty.in</code>) to manage live appointments, aftercare notes, and studio closures.
+                </p>
+                <div id="admin-gate-err" class="form-banner form-banner--error"></div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button id="demo-admin-btn" type="button" class="pill-btn pill-btn--solid">Demo Reception Sign-In</button>
+                    <a href="login.html" class="pill-btn pill-btn--outline">Manual Sign In</a>
+                </div>
+            </div>
+
+            <!-- Live Reception Workspace -->
+            <div id="admin-workspace" style="display:none;">
+                <div class="admin-stats">
+                    <div class="admin-stat-box">
+                        <span class="eyebrow">Confirmed</span>
+                        <strong id="stat-confirmed">0</strong>
+                    </div>
+                    <div class="admin-stat-box">
+                        <span class="eyebrow">Checked-In</span>
+                        <strong id="stat-checked">0</strong>
+                    </div>
+                    <div class="admin-stat-box">
+                        <span class="eyebrow">Completed</span>
+                        <strong id="stat-completed">0</strong>
+                    </div>
+                    <div class="admin-stat-box">
+                        <span class="eyebrow">Blocked Dates</span>
+                        <strong id="stat-blocks">0</strong>
+                    </div>
+                </div>
+
+                <div class="account-grid">
+                    <section class="account-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+                            <h2 style="margin-bottom:0;">Suite Schedule</h2>
+                            <select id="admin-filter-status" class="field-input" style="width:auto; padding:8px 14px; font-size:0.82rem;">
+                                <option value="ALL">All Statuses</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Checked-In">Checked-In</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div id="admin-bookings-list"></div>
+                    </section>
+
+                    <aside class="account-card">
+                        <h2>Studio Closure / Holiday Block</h2>
+                        <p style="font-size:0.84rem; color:var(--ink-soft); margin-bottom:16px;">
+                            Block maintenance days or private bridal buyouts from appearing in public booking slots.
+                        </p>
+                        <form id="block-date-form">
+                            <div class="field-group">
+                                <label class="field-label" for="block-date-input">Date</label>
+                                <input id="block-date-input" type="date" class="field-input" required>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="block-reason-input">Reason</label>
+                                <input id="block-reason-input" type="text" class="field-input" placeholder="Private Bridal Suite / Maintenance">
+                            </div>
+                            <button type="submit" class="pill-btn pill-btn--solid" style="width:100%;">Toggle Date Block</button>
+                        </form>
+                        <div id="blocked-dates-list" style="margin-top:20px;"></div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/etherea-auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const auth = window.EthereaAuth;
+            const gate = document.getElementById('admin-login-gate');
+            const workspace = document.getElementById('admin-workspace');
+            const gateErr = document.getElementById('admin-gate-err');
+            const filterSel = document.getElementById('admin-filter-status');
+            const listWrap = document.getElementById('admin-bookings-list');
+            const blocksWrap = document.getElementById('blocked-dates-list');
+
+            let cachedBookings = [];
+            let cachedBlocks = [];
+
+            async function loadDashboard() {
+                const res = await auth.getAdminBookings();
+                if (!res.ok) {
+                    gate.style.display = 'block';
+                    workspace.style.display = 'none';
+                    return;
+                }
+                gate.style.display = 'none';
+                workspace.style.display = 'block';
+
+                cachedBookings = res.bookings || [];
+                cachedBlocks = res.blockedDates || [];
+
+                document.getElementById('stat-confirmed').textContent = cachedBookings.filter(b => b.status === 'Confirmed').length;
+                document.getElementById('stat-checked').textContent = cachedBookings.filter(b => b.status === 'Checked-In').length;
+                document.getElementById('stat-completed').textContent = cachedBookings.filter(b => b.status === 'Completed').length;
+                document.getElementById('stat-blocks').textContent = cachedBlocks.length;
+
+                renderSchedule();
+                renderBlocks();
+            }
+
+            function renderSchedule() {
+                const filter = filterSel.value;
+                const rows = filter === 'ALL' ? cachedBookings : cachedBookings.filter(b => b.status === filter);
+                if (!rows.length) {
+                    listWrap.innerHTML = `<p style="font-size:0.9rem; color:var(--ink-soft);">No appointments match this filter.</p>`;
+                    return;
+                }
+
+                listWrap.innerHTML = rows.map(b => `
+                    <div class="booking-item" style="align-items:flex-start;">
+                        <div style="flex:1; min-width:230px;">
+                            <p class="eyebrow" style="margin-bottom:4px;">${b.id} · ${b.date} · ${b.time}</p>
+                            <strong>${b.guestName} — ${b.service}</strong>
+                            <p style="font-size:0.82rem; color:var(--ink-soft); margin-top:2px;">${b.specialist} · ${b.email} · ${b.phone}</p>
+                            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                                <input type="text" class="field-input" style="flex:1; min-width:180px; padding:7px 10px; font-size:0.8rem;" placeholder="Write guest aftercare note…" value="${(b.aftercareNote || '').replace(/"/g, '&quot;')}" data-note-for="${b.id}">
+                                <button type="button" class="pill-btn pill-btn--outline" style="padding:7px 12px; font-size:0.75rem;" data-save-note="${b.id}">Save Note</button>
+                            </div>
+                        </div>
+                        <div>
+                            <select class="field-input" style="padding:7px 10px; font-size:0.78rem;" data-status-for="${b.id}">
+                                ${['Confirmed', 'Checked-In', 'Completed', 'Cancelled'].map(st => `<option value="${st}" ${b.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                `).join('');
+
+                listWrap.querySelectorAll('[data-status-for]').forEach(sel => {
+                    sel.addEventListener('change', async () => {
+                        await auth.updateAdminBooking(sel.getAttribute('data-status-for'), { status: sel.value });
+                        await loadDashboard();
+                    });
+                });
+
+                listWrap.querySelectorAll('[data-save-note]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const id = btn.getAttribute('data-save-note');
+                        const input = listWrap.querySelector(`[data-note-for="${id}"]`);
+                        await auth.updateAdminBooking(id, { aftercareNote: input ? input.value : '' });
+                        btn.textContent = 'Saved';
+                        setTimeout(() => { btn.textContent = 'Save Note'; }, 1400);
+                    });
+                });
+            }
+
+            function renderBlocks() {
+                if (!cachedBlocks.length) {
+                    blocksWrap.innerHTML = `<p style="font-size:0.82rem; color:var(--ink-muted);">No extra closed dates set (Mondays close automatically).</p>`;
+                    return;
+                }
+                blocksWrap.innerHTML = cachedBlocks.map(bl => `
+                    <div class="booking-item" style="padding:10px 0;">
+                        <div>
+                            <strong style="font-size:0.86rem;">${bl.date}</strong>
+                            <p style="font-size:0.76rem; color:var(--ink-muted);">${bl.reason}</p>
+                        </div>
+                        <button type="button" class="pill-btn pill-btn--outline" style="padding:5px 10px; font-size:0.72rem;" data-unblock="${bl.date}">Unblock</button>
+                    </div>
+                `).join('');
+
+                blocksWrap.querySelectorAll('[data-unblock]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        await auth.toggleBlockedDate(btn.getAttribute('data-unblock'), '');
+                        await loadDashboard();
+                    });
+                });
+            }
+
+            filterSel.addEventListener('change', renderSchedule);
+
+            document.getElementById('block-date-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                const d = document.getElementById('block-date-input').value;
+                const r = document.getElementById('block-reason-input').value;
+                if (!d) return;
+                await auth.toggleBlockedDate(d, r || 'Studio Maintenance');
+                await loadDashboard();
+            });
+
+            document.getElementById('demo-admin-btn').addEventListener('click', async () => {
+                const res = await auth.loginUser({
+                    email: 'studio@ethereabeauty.in',
+                    password: 'EthereaStudio2026!'
+                });
+                if (!res.ok) {
+                    gateErr.textContent = res.error || 'Start the Node server (npm start) for reception login.';
+                    gateErr.classList.add('is-visible');
+                    return;
+                }
+                await loadDashboard();
+            });
+
+            document.getElementById('admin-signout').addEventListener('click', () => {
+                auth.clearSession();
+                window.location.href = 'index.html';
+            });
+
+            const session = auth.getSession();
+            if (!session || session.role !== 'admin') {
+                gate.style.display = 'block';
+            } else {
+                await loadDashboard();
+            }
+        });
+    </script>
+    <script src="js/etherea-cord.js"></script>
+</body>
+</html>

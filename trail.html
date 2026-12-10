@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Trail Studio — Etherea Beauty Haven</title>
+    <meta name="description" content="Interactive editorial photo trail atelier for Etherea Beauty Haven on Park Street, Kolkata.">
+    <meta name="theme-color" content="#1C1A18">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23181917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23fbfaf7'%3Ee%3C/text%3E%3C/svg%3E">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <script>try{if(localStorage.getItem('etherea_theme')==='dark')document.documentElement.classList.add('is-dark-mode');}catch(e){}</script>
+    <link rel="stylesheet" href="css/etherea.css">
+</head>
+<body class="trail-body">
+
+    <header id="site-header" class="site-header header--light">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-mark">Etherea<span>.</span></a>
+
+            <nav class="header-nav" aria-label="Primary">
+                <a href="index.html#philosophy">Philosophy</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#featured-showcase">Lookbook</a>
+                <a href="trail.html" class="is-current">Photo Trail</a>
+                <a href="index.html#faq">FAQ</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="header-link-account" data-auth-link data-guest-label="Sign In">Sign In</a>
+                <a href="index.html#services" class="header-book-btn">Book Visit</a>
+            </div>
+
+            <button id="mobile-toggle" class="mobile-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+        <div class="mobile-drawer-links">
+            <a href="index.html#philosophy">Philosophy</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#featured-showcase">Lookbook</a>
+            <a href="trail.html">Photo Trail</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="login.html" data-auth-link data-guest-label="Sign In / Register">Sign In / Register</a>
+        </div>
+        <div class="mobile-drawer-footer">
+            <a href="index.html#services" class="pill-btn pill-btn--solid">Reserve Appointment</a>
+            <p class="eyebrow">123 Elegance Street · Park Street, Kolkata</p>
+        </div>
+    </div>
+
+    <main id="trail-playground" class="trail-playground">
+        <div class="trail-readout">
+            <span id="trail-caption-pill" class="trail-readout-pill">Move cursor or drag across canvas</span>
+            <span id="trail-mode-pill" class="trail-readout-pill">Live 60fps Trail</span>
+        </div>
+
+        <div id="trail-stage" class="trail-stage" aria-hidden="true"></div>
+
+        <section class="trail-center-copy" aria-label="Photo Trail Instructions">
+            <p class="eyebrow" style="margin-bottom:14px;">Atelier Contact Sheet</p>
+            <h1>Trace the air for a <span class="editorial-italic">living</span> lookbook.</h1>
+            <p>Glide or drag across the studio canvas to drop high-resolution Etherea frames along your path, watching each still settle and fade.</p>
+        </section>
+
+        <!-- Minimal Frosted Playground Controls -->
+        <aside class="trail-dock" aria-label="Photo Trail Controls">
+            <div class="trail-group" role="group" aria-label="Collection">
+                <span class="trail-group-label">Stills</span>
+                <button type="button" class="trail-chip is-active" data-trail-group="all">All (18)</button>
+                <button type="button" class="trail-chip" data-trail-group="apothecary">Apothecary</button>
+                <button type="button" class="trail-chip" data-trail-group="sanctuary">Suites</button>
+            </div>
+
+            <div class="trail-group" role="group" aria-label="Spacing">
+                <span class="trail-group-label">Drop</span>
+                <button type="button" class="trail-chip" data-trail-cadence="tight">Tight</button>
+                <button type="button" class="trail-chip is-active" data-trail-cadence="balanced">Balanced</button>
+                <button type="button" class="trail-chip" data-trail-cadence="airy">Airy</button>
+            </div>
+
+            <div class="trail-group" role="group" aria-label="Fade">
+                <span class="trail-group-label">Fade</span>
+                <button type="button" class="trail-chip" data-trail-tempo="brisk">Brisk</button>
+                <button type="button" class="trail-chip is-active" data-trail-tempo="linger">Linger</button>
+                <button type="button" class="trail-chip" data-trail-tempo="echo">Echo</button>
+            </div>
+
+            <div class="trail-group" role="group" aria-label="Frame">
+                <button type="button" class="trail-chip is-active" data-trail-frame="clean">Clean</button>
+                <button type="button" class="trail-chip" data-trail-frame="matted">Mat Frame</button>
+            </div>
+
+            <button id="trail-clear-btn" type="button" class="trail-clear-btn">Clear</button>
+        </aside>
+    </main>
+
+    <script src="js/etherea-auth.js"></script>
+    <script src="js/etherea-trail.js"></script>
+    <script src="js/etherea-cord.js"></script>
+</body>
+</html>

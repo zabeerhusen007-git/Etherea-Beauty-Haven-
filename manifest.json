@@ -1,0 +1,16 @@
+{
+  "name": "Etherea Beauty Haven",
+  "short_name": "Etherea",
+  "description": "Quiet skin, hair & body rituals on Park Street, Kolkata.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1C1A18",
+  "icons": [
+    {
+      "src": "images/icon-facial.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
